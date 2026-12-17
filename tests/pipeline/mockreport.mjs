@@ -12,9 +12,7 @@ const R = {
   'skyblock/bazaar': {success: true, lastUpdated: Date.now(), products},
   'resources/skyblock/items': {success: true, items},
   '/data/market.json': market,
-  '/data/prices.json': {items: {PET_GOLDEN_DRAGON: {b: 600e6, n: 40, name: '[Lvl 100] Golden Dragon', s: [700e6, Date.now(), 1]}}},
   '/data/bazaar_stats.json': {items: {}},
-  'PET_GOLDEN_DRAGON/history/week': [{avg: 650e6}, {avg: 640e6}, {avg: 660e6}],
 };
 globalThis.fetch = async (url) => {
   const u = String(url); let body;
