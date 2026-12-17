@@ -1,0 +1,32 @@
+name: Täglicher Markt-Report (Discord)
+
+# Baut einmal am Tag einen Markt-Report (tools/build_report.mjs) mit denselben Zahlen wie die Website
+# und schickt ihn an den Discord-Webhook im Secret DISCORD_WEBHOOK.
+# Ohne Secret wird der Report nur hier im Log ausgegeben.
+# Uhrzeit: 17:07 UTC = 18:07 in Wien (Winterzeit) bzw. 19:07 (Sommerzeit). GitHub startet geplante Läufe
+# manchmal ein paar Minuten später. Unter "Actions" jederzeit auch von Hand startbar.
+on:
+  schedule:
+    - cron: "7 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Report bauen und an Discord schicken
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: node tools/build_report.mjs

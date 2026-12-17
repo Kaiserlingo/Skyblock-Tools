@@ -50,6 +50,7 @@ data/recipes.json     Rezepte (wöchentlich aus NotEnoughUpdates)
 tools/                Pipeline und Werkzeuge (Node / Python)
   build_market.mjs      market.json + bazaar_stats.json (alle 6 h), inkl. Prognose-Kalibrierung
   build_prices.mjs      prices.json: Lowest BIN aller AH-Items (etwa alle 5 min)
+  build_report.mjs      täglicher Markt-Report an Discord (Flips mit dem Website-Code, Marktlage, Mayor, Golden Dragon)
   lib/http.mjs          Abruf mit Wiederholung, begrenzt parallel
   lib/ah.mjs            Auktionsdaten lesen (NBT), Item-ID, Lowest BIN
   data_branch.sh        veröffentlicht Dateien auf dem Branch data
@@ -59,7 +60,7 @@ tools/                Pipeline und Werkzeuge (Node / Python)
   publish.sh            stempeln → prüfen → committen → pushen
   update_recipes.py, research_dump.mjs
 tests/                siehe tests/README.md
-.github/workflows/    tests.yml (jeder Push), market-data.yml, prices.yml, verify-prices.yml, update-recipes.yml, research.yml
+.github/workflows/    tests.yml (jeder Push), market-data.yml, prices.yml, daily-report.yml (Discord, Secret DISCORD_WEBHOOK), verify-prices.yml, update-recipes.yml, research.yml
 ```
 
 ## Regeln, die man kennen muss

@@ -25,6 +25,7 @@ step "Rechenfunktionen Markt-Analyse"  python3 -W ignore tests/test_econ.py
 step "Kategorien"                      python3 tests/test_categories.py
 step "Auction House"                   python3 tests/test_ah.py
 step "Pipeline (Trockenlauf)"          node tests/test_pipeline.mjs
+step "Discord-Report (Trockenlauf)"   node tests/test_report.mjs
 if [ "$MODE" != "--fast" ]; then
   step "Rauchtest (alle Seiten)"       python3 tests/smoke/smoke.py
   step "Bedienung (Eingaben, Links …)" python3 tests/test_units.py
